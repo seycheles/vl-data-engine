@@ -1,0 +1,24 @@
+torch>=2.1.0
+torchvision>=0.16.0
+transformers>=4.38.0
+datasets>=2.18.0
+Pillow>=10.0.0
+numpy>=1.24.0
+pandas>=2.0.0
+tqdm>=4.66.0
+pyyaml>=6.0
+click>=8.1.0
+ftfy>=6.1.1
+langdetect>=1.0.9
+regex>=2023.10.3
+scipy>=1.11.0
+pyarrow>=14.0.0
+fsspec>=2023.12.0
+aiohttp>=3.9.0
+
+# Optional: for CLIP-based scoring
+# open_clip_torch>=2.24.0
+
+# Dev
+pytest>=7.4.0
+pytest-cov>=4.1.0

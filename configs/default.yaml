@@ -1,0 +1,34 @@
+# VL-Data-Engine default configuration
+
+output_dir: ./filtered_output
+shard_size: 10000
+
+image_filter:
+  enabled: true
+  min_size: 224
+  max_aspect_ratio: 4.0
+
+text_filter:
+  enabled: true
+  min_words: 3
+  max_words: 200
+  min_chars: 10
+  max_chars: 2000
+  language_filter: true
+  allowed_languages: ["en"]
+
+dedup:
+  enabled: true
+  method: exact  # "exact", "minhash", or "url"
+  field: text
+
+clip_score:
+  enabled: false
+  threshold: 0.25
+  device: "cpu"
+
+aesthetics:
+  enabled: false
+  threshold: 4.5
+  model_path: null
+  device: "cpu"

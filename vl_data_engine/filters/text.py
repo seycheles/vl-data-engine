@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 
 # Common uninformative captions that add noise to training
 _BLACKLIST_PATTERNS = [
-    r"^image\s*\d*$",
+    r"^image(s+d+)?$",
     r"^photo\s*\d*$",
     r"^img\s*_?\s*\d*$",
     r"^untitled",
@@ -150,3 +150,10 @@ class LanguageFilter(PipelineStage):
 
             sample["_language"] = lang
             yield self._accept(sample)
+
+
+# Additional blacklist patterns added after observing real dataset noise
+_EXTRA_BLACKLIST = re.compile(
+    r"^(stock photo|getty images|shutterstock|istock|alamy)\b",
+    re.IGNORECASE,
+)

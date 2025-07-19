@@ -120,6 +120,7 @@ class DataPipeline:
             with open(out_dir / "pipeline_stats.json", "w") as f:
                 json.dump(self._run_stats, f, indent=2)
 
+        # log throughput to help diagnose bottlenecks
         logger.info(
             f"Pipeline complete: {total_out} samples in {elapsed:.1f}s "
             f"({self._run_stats['throughput_per_sec']}/s)"

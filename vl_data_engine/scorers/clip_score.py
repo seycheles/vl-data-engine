@@ -132,7 +132,7 @@ class CLIPAlignmentScorer(PipelineStage):
             try:
                 scores = self._score_batch(images, texts)
             except Exception as e:
-                logger.warning(f"CLIP scoring failed for batch: {e}")
+                logger.warning(f"CLIP scoring failed for batch of {len(buffer)}: {e}")
                 scores = [0.0] * len(buffer)
 
             for sample, score in zip(buffer, scores):

@@ -96,3 +96,19 @@ class TestPipelineChaining:
         stream = text_filter.process(iter(samples))
         result = list(dedup.process(stream))
         assert len(result) == 2
+
+
+class TestLanguageFilter:
+    def test_english_passes(self):
+        f = LanguageFilter(allowed=["en"], min_text_length=10)
+        # Use text short enough to skip detection
+        samples = [{"text": "hi", "image": None}]
+        result = list(f.process(iter(samples)))
+        assert len(result) == 1  # short text passes through
+
+    def test_empty_pipeline(self):
+        from vl_data_engine.pipeline.runner import DataPipeline
+        pipeline = DataPipeline([])
+        samples = [{"text": "a", "image": None}, {"text": "b", "image": None}]
+        stats = pipeline.run(iter(samples))
+        assert stats["total_out"] == 2

@@ -38,7 +38,7 @@ This pipeline chains composable filter and scorer stages into a single streaming
 
 | Stage | Class | What it does |
 |-------|-------|-------------|
-| CLIP alignment | `CLIPAlignmentScorer` | Image-text cosine similarity via CLIP |
+| CLIP alignment | `CLIPAlignmentScorer` | Image-text cosine similarity via CLIP (filter by threshold) |
 | Aesthetics | `AestheticsScorer` | LAION-style aesthetic quality score (CLIP + MLP) |
 
 ## Usage

@@ -100,7 +100,7 @@ def main(input_path, config, output, limit):
     click.echo(f"Total output:  {stats['total_out']} samples")
     click.echo(f"Elapsed:       {stats['elapsed_sec']}s")
     click.echo(f"Throughput:    {stats['throughput_per_sec']} samples/s")
-    for stage_name, s in stats.get("stages", {}).items():
+    for stage_name, s in sorted(stats.get("stages", {}).items()):
         click.echo(f"  {stage_name}: in={s.get('in',0)} out={s.get('out',0)} rejected={s.get('rejected',0)}")
 
 

@@ -162,3 +162,18 @@ class DataPipeline:
     def __repr__(self) -> str:
         stage_names = [type(s).__name__ for s in self.stages]
         return f"DataPipeline({' -> '.join(stage_names)})"
+
+    @staticmethod
+    def _save_parquet(samples: list, path):
+        """Save a shard as Parquet using pyarrow (faster reads than JSONL)."""
+        try:
+            import pyarrow as pa
+            import pyarrow.parquet as pq
+            # Convert list of dicts to columnar format
+            keys = set()
+            for s in samples:
+                keys.update(k for k, v in s.items() if isinstance(v, (str, int, float, bool, type(None))))
+            table = pa.table({k: [s.get(k) for s in samples] for k in keys})
+            pq.write_table(table, str(path))
+        except ImportError:
+            pass  # fall back silently to JSONL

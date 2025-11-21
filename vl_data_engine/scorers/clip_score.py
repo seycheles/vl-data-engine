@@ -150,3 +150,20 @@ class CLIPAlignmentScorer(PipelineStage):
 
         yield from flush_buffer()
         buffer.clear()
+
+    @property
+    def score_summary(self) -> dict:
+        """Return summary statistics of computed CLIP scores (if any)."""
+        scores = self._score_cache if hasattr(self, '_score_cache') else []
+        if not scores:
+            return {}
+        import numpy as np
+        arr = np.array(scores)
+        return {
+            "mean": float(arr.mean()),
+            "std": float(arr.std()),
+            "min": float(arr.min()),
+            "max": float(arr.max()),
+            "p25": float(np.percentile(arr, 25)),
+            "p75": float(np.percentile(arr, 75)),
+        }

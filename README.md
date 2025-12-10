@@ -116,3 +116,7 @@ pytest tests/ -v
 ---
 
 *Part of my ongoing work on data-centric approaches to VLM training. Inspired by datasets like LAION, DataComp, and MMC4.*
+
+---
+
+*Tested on DataComp-1B subset and CC12M. Average retention rate: ~60-70% depending on thresholds.*

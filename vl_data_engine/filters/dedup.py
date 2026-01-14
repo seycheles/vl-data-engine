@@ -124,4 +124,4 @@ class DuplicateRemover(PipelineStage):
                 yield self._accept(sample)
 
     def __repr__(self) -> str:
-        return f"DuplicateRemover(method={self.method!r}, seen={len(self._seen_hashes)})"
+        return f"DuplicateRemover(method={self.method!r}, seen={len(self._seen_hashes)}, field={self.field!r})"

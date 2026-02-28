@@ -22,3 +22,6 @@ aiohttp>=3.9.0
 # Dev
 pytest>=7.4.0
 pytest-cov>=4.1.0
+
+# datasketch is optional — only needed for minhash dedup
+# datasketch>=1.6.0
